@@ -132,7 +132,10 @@ namespace HouseOfBosses.Tests
             battle.Session.DamageBoss(battle.Session.BossMaxHealth);
             boss.Advance(99f);
             Assert.That(battle.Session.PlayerHealth, Is.EqualTo(battle.Session.PlayerMaxHealth));
-            Assert.That(boss.transform.Find("Throw Payload").gameObject.activeSelf, Is.False);
+            var payload = System.Array.Find(SceneManager.GetActiveScene().GetRootGameObjects(),
+                candidate => candidate.name == "Throw Payload");
+            Assert.That(payload, Is.Not.Null);
+            Assert.That(payload.activeSelf, Is.False);
             Assert.That(GameObject.Find("Throw Boundary").GetComponent<LineRenderer>().enabled, Is.False);
             battle.Restart();
             Assert.That(boss.Phase, Is.EqualTo(ThrowPhase.Recovery));

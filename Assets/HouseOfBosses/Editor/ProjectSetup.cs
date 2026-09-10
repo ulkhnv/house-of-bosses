@@ -143,6 +143,7 @@ namespace HouseOfBosses.Editor
             AssetDatabase.SaveAssets();
             MobileSandboxSetup.Apply();
             BossAttackSetup.Apply();
+            CombatFeedbackSetup.Apply();
             Debug.Log("House of Bosses sandbox created: " + ScenePath);
         }
 

@@ -9,6 +9,8 @@ namespace HouseOfBosses.Bootstrap
 {
     public sealed class BattleBootstrap : MonoBehaviour
     {
+        [SerializeField] private CombatFeedback combatFeedback;
+        public void ConfigureCombatFeedback(CombatFeedback feedback) => combatFeedback = feedback;
         [SerializeField] private PlayerHitFeedback hitFeedback;
         public void ConfigureHitFeedback(PlayerHitFeedback feedback) => hitFeedback = feedback;
         [SerializeField] private SandboxConfig config;
@@ -46,6 +48,7 @@ namespace HouseOfBosses.Bootstrap
             weapon.Initialize(Session, config, boss.transform);
             hitFeedback.Initialize(Session, config.HitProtectionDuration);
             boss.Initialize(Session, config, player.transform);
+            if (combatFeedback != null) combatFeedback.Initialize(Session);
             boss.Changed += Refresh;
             Session.Changed += Refresh;
             hud.PauseButton.onClick.AddListener(TogglePause);
@@ -70,6 +73,7 @@ namespace HouseOfBosses.Bootstrap
             weapon.ResetAttack();
             boss.ResetAttack();
             hitFeedback.ResetFeedback();
+            if (combatFeedback != null) combatFeedback.ResetFeedback();
             Session.Restart();
         }
 

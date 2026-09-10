@@ -26,6 +26,7 @@ namespace HouseOfBosses.Gameplay
         private Vector3 restScale;
         private Vector3 launchPosition;
         public event Action Changed;
+        public Vector3 PoseScale { get; private set; }
         public ThrowPhase Phase => phases?.ActiveStateName ?? ThrowPhase.Recovery;
         public Vector3 TargetPosition => targetPosition;
         public bool LastImpactHit { get; private set; }
@@ -40,6 +41,7 @@ namespace HouseOfBosses.Gameplay
             config = settings;
             player = playerTransform;
             restScale = transform.localScale;
+            PoseScale = restScale;
             discRenderer = warningDisc.GetComponent<Renderer>();
             discProperties = new MaterialPropertyBlock();
             for (int i = 0; i < boundary.positionCount; i++)
@@ -75,6 +77,7 @@ namespace HouseOfBosses.Gameplay
             warningDisc.gameObject.SetActive(false);
             if (boundary != null) boundary.enabled = false;
             if (projectile != null) projectile.gameObject.SetActive(false);
+            PoseScale = restScale;
             transform.localScale = restScale;
         }
         private void Update() => Advance(Time.deltaTime);
@@ -123,7 +126,10 @@ namespace HouseOfBosses.Gameplay
             float fill = Phase == ThrowPhase.Locked ? Mathf.Lerp(.08f, 1f, progress) : 1f;
             warningDisc.localScale = new Vector3(config.DangerRadius * 2f * fill, .015f, config.DangerRadius * 2f * fill);
             if (Phase == ThrowPhase.Aiming || Phase == ThrowPhase.Locked)
-                transform.localScale = Vector3.Scale(restScale, new Vector3(1f + .18f * progress, 1f - .22f * progress, 1f + .18f * progress));
+            {
+                PoseScale = Vector3.Scale(restScale, new Vector3(1f + .18f * progress, 1f - .22f * progress, 1f + .18f * progress));
+                transform.localScale = PoseScale;
+            }
             if (Phase == ThrowPhase.Flight)
             {
                 projectile.gameObject.SetActive(true);

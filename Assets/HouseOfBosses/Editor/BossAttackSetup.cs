@@ -25,7 +25,8 @@ namespace HouseOfBosses.Editor
             Material warning = AssetDatabase.LoadAssetAtPath<Material>("Assets/HouseOfBosses/Art/Materials/Warning.mat");
             Material shot = AssetDatabase.LoadAssetAtPath<Material>("Assets/HouseOfBosses/Art/Materials/Shot.mat");
             var ring = Ring("Throw Boundary", null, config.DangerRadius, warning);
-            var payload = boss.transform.Find("Throw Payload");
+            var payload = new SerializedObject(boss).FindProperty("projectile").objectReferenceValue as Transform;
+            if (payload == null) payload = boss.transform.Find("Throw Payload");
             if (payload == null)
             {
                 var obj = GameObject.CreatePrimitive(PrimitiveType.Cube);
