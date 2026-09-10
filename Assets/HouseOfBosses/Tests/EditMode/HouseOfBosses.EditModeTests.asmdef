@@ -1,0 +1,7 @@
+{
+  "name": "HouseOfBosses.EditModeTests",
+  "rootNamespace": "HouseOfBosses.Tests",
+  "references": ["HouseOfBosses.Core"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

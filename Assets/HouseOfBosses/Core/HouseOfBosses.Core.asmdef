@@ -1,0 +1,5 @@
+{
+  "name": "HouseOfBosses.Core",
+  "rootNamespace": "HouseOfBosses.Core",
+  "noEngineReferences": true
+}

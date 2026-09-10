@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "com.unity.inputsystem": "1.19.0",
+    "com.unity.render-pipelines.universal": "17.6.0",
+    "com.unity.test-framework": "1.8.0",
+    "com.unity.ugui": "2.6.0",
+    "com.inspiaaa.unityhfsm": "https://github.com/Inspiaaa/UnityHFSM.git#f8fdc2efb862522acd26fab6cd940886c84cde37"
+  }
+}

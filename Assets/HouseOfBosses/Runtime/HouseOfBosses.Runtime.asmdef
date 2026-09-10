@@ -1,0 +1,10 @@
+{
+  "name": "HouseOfBosses.Runtime",
+  "rootNamespace": "HouseOfBosses",
+  "references": [
+    "HouseOfBosses.Core",
+    "Unity.InputSystem",
+    "Unity.ugui",
+    "UnityHFSM"
+  ]
+}

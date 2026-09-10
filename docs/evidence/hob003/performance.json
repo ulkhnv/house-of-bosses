@@ -1,0 +1,63 @@
+{
+  "version": "0.1.2",
+  "device": "Samsung SM-A325F",
+  "screenHz": 90,
+  "targetFPS": 90,
+  "conditions": "Android 13, Vulkan, Development ARM64, USB, six final five-second windows during ADB movement",
+  "samples": [
+    {
+      "deviceLogTime": "09-10 20:36:23.250",
+      "activeSeconds": 5.0,
+      "frames": 303.0,
+      "avgFPS": 60.6,
+      "worstFrameMs": 33.4,
+      "framesOver33ms": 12.0,
+      "unityAllocatedMB": 56.9
+    },
+    {
+      "deviceLogTime": "09-10 20:36:28.255",
+      "activeSeconds": 5.01,
+      "frames": 301.0,
+      "avgFPS": 60.1,
+      "worstFrameMs": 44.5,
+      "framesOver33ms": 1.0,
+      "unityAllocatedMB": 57.0
+    },
+    {
+      "deviceLogTime": "09-10 20:36:33.258",
+      "activeSeconds": 5.0,
+      "frames": 300.0,
+      "avgFPS": 60.0,
+      "worstFrameMs": 55.5,
+      "framesOver33ms": 2.0,
+      "unityAllocatedMB": 57.0
+    },
+    {
+      "deviceLogTime": "09-10 20:36:38.266",
+      "activeSeconds": 5.01,
+      "frames": 305.0,
+      "avgFPS": 60.9,
+      "worstFrameMs": 44.4,
+      "framesOver33ms": 2.0,
+      "unityAllocatedMB": 57.0
+    },
+    {
+      "deviceLogTime": "09-10 20:36:43.286",
+      "activeSeconds": 5.02,
+      "frames": 297.0,
+      "avgFPS": 59.2,
+      "worstFrameMs": 33.4,
+      "framesOver33ms": 1.0,
+      "unityAllocatedMB": 57.0
+    },
+    {
+      "deviceLogTime": "09-10 20:36:48.310",
+      "activeSeconds": 5.02,
+      "frames": 286.0,
+      "avgFPS": 57.0,
+      "worstFrameMs": 55.6,
+      "framesOver33ms": 10.0,
+      "unityAllocatedMB": 57.0
+    }
+  ]
+}

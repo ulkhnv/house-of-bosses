@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dfab9166176c4232b6f21674fd91150, type: 3}
+  m_Name: SandboxConfig
+  m_EditorClassIdentifier: HouseOfBosses.Runtime::HouseOfBosses.Configuration.SandboxConfig
+  playerHealth: 5
+  moveSpeed: 5.5
+  shotInterval: 1.1
+  shotDamage: 1
+  bossHealth: 30
+  warningDuration: 0.65
+  recoveryDuration: 1.7
+  dangerRadius: 1.65
+  bossDamage: 1
+  movementHalfSize: {x: 3.8, y: 5.8}
+  playerSpawn: {x: 0, y: 0.65, z: -3.5}
+  aimDuration: 0.45
+  flightDuration: 0.4
+  impactDuration: 0.18
+  hitProtectionDuration: 0.65
