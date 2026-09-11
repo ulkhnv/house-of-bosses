@@ -7,6 +7,8 @@ namespace HouseOfBosses.Gameplay
     [RequireComponent(typeof(LineRenderer))]
     public sealed class PlayerAutoAttack : MonoBehaviour
     {
+        [SerializeField] private Transform muzzle;
+        public void ConfigureMuzzle(Transform point) => muzzle = point;
         private BattleSession session;
         private SandboxConfig config;
         private Transform target;
@@ -40,7 +42,7 @@ namespace HouseOfBosses.Gameplay
             remaining -= Time.deltaTime;
             if (remaining > 0f) return;
             remaining += config.ShotInterval;
-            shot.SetPosition(0, transform.position);
+            shot.SetPosition(0, muzzle != null ? muzzle.position : transform.position);
             shot.SetPosition(1, target.position);
             flashRemaining = 0.09f;
             shot.enabled = true;

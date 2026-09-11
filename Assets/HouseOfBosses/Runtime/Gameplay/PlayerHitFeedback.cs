@@ -6,6 +6,8 @@ namespace HouseOfBosses.Gameplay
     [RequireComponent(typeof(Renderer))]
     public sealed class PlayerHitFeedback : MonoBehaviour
     {
+        [SerializeField] private Renderer visualBody;
+        public void ConfigureBody(Renderer renderer) => visualBody = renderer;
         private BattleSession session;
         private Renderer body;
         private MaterialPropertyBlock properties;
@@ -18,7 +20,7 @@ namespace HouseOfBosses.Gameplay
         {
             session = battle;
             protection = duration;
-            body = GetComponent<Renderer>();
+            body = visualBody != null ? visualBody : GetComponent<Renderer>();
             properties = new MaterialPropertyBlock();
             ResetFeedback();
         }

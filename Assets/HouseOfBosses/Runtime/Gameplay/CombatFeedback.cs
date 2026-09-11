@@ -29,6 +29,8 @@ namespace HouseOfBosses.Gameplay
             impactSound = impact; impactParticles = particles;
         }
 
+        public void ConfigureBossBody(Renderer renderer) => bossBody = renderer;
+
         public void Initialize(BattleSession battle)
         {
             session = battle;

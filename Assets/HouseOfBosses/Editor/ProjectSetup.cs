@@ -144,6 +144,7 @@ namespace HouseOfBosses.Editor
             MobileSandboxSetup.Apply();
             BossAttackSetup.Apply();
             CombatFeedbackSetup.Apply();
+            CharacterVisualSetup.Apply();
             Debug.Log("House of Bosses sandbox created: " + ScenePath);
         }
 
