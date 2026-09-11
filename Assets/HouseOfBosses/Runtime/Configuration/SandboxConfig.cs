@@ -11,6 +11,14 @@ namespace HouseOfBosses.Configuration
         [SerializeField, Min(0.1f)] private float shotInterval = 1.1f;
         [SerializeField, Min(1)] private int shotDamage = 1;
 
+        [Header("Stop to charge — prototype")]
+        [SerializeField] private bool chargeEnabled;
+        [SerializeField, Min(.1f)] private float chargeDuration = .6f;
+        [SerializeField, Min(1)] private int chargedDamage = 3;
+        public bool ChargeEnabled => chargeEnabled;
+        public float ChargeDuration => Mathf.Max(.1f, chargeDuration);
+        public int ChargedDamage => Mathf.Max(1, chargedDamage);
+
         [Header("Boss throw — prototype")]
         [SerializeField, Min(1)] private int bossHealth = 30;
         [SerializeField, Min(0.1f)] private float warningDuration = 1.1f;

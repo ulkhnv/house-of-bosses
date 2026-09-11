@@ -31,6 +31,45 @@ namespace HouseOfBosses.Tests
         }
 
         [UnityTest]
+        public IEnumerator ChargeCancelsOnMovementFreezesOnPauseAndCanBeDisabled()
+        {
+            Object.FindAnyObjectByType<TrainingBoss>().enabled = false;
+            var weapon = Object.FindAnyObjectByType<PlayerAutoAttack>();
+            weapon.enabled = false;
+            battle.TogglePause();
+            weapon.SetChargeEnabled(true);
+            battle.Restart();
+            int health = battle.Session.BossHealth;
+            weapon.Advance(.3f, false);
+            Assert.That(weapon.ChargeProgress, Is.InRange(.49f, .51f));
+            weapon.Advance(.01f, true);
+            Assert.That(weapon.ChargeProgress, Is.Zero);
+            Assert.That(weapon.LastShotCharged, Is.False);
+            Assert.That(battle.Session.BossHealth, Is.EqualTo(health - 1));
+            weapon.Advance(1.2f, false);
+            weapon.Advance(.3f, false);
+            battle.TogglePause();
+            weapon.Advance(3f, false);
+            Assert.That(weapon.ChargeProgress, Is.InRange(.49f, .51f));
+            Assert.That(battle.Session.BossHealth, Is.EqualTo(health - 1));
+            battle.TogglePause();
+            weapon.Advance(.31f, false);
+            Assert.That(weapon.LastShotCharged, Is.True);
+            Assert.That(battle.Session.BossHealth, Is.EqualTo(health - 4));
+            weapon.Advance(.1f, true);
+            Assert.That(battle.Session.BossHealth, Is.EqualTo(health - 4));
+            battle.TogglePause();
+            weapon.SetChargeEnabled(false);
+            battle.Restart();
+            Assert.That(weapon.ChargeEnabled, Is.False);
+            Assert.That(weapon.ChargeProgress, Is.Zero);
+            weapon.Advance(1.2f, false);
+            Assert.That(battle.Session.BossHealth, Is.EqualTo(health - 1));
+            Assert.That(weapon.LastShotCharged, Is.False);
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator ConfiguredRadiusControlsBothOutlineAndDamageBoundary()
         {
             var boss = Object.FindAnyObjectByType<TrainingBoss>();
